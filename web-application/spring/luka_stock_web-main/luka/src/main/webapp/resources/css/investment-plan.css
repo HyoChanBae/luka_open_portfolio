@@ -1,0 +1,489 @@
+#plan-studio {
+  --p-bg: #f7f8fa;
+  --p-panel: #fff;
+  --p-text: var(--text);
+  --p-sub: var(--muted);
+  --p-line: #e4e9ed;
+  --p-green: #087b5e;
+  --p-soft: #eef8f5;
+  --p-warn: #94631f;
+  font: 14px/1.6 inherit;
+  color: var(--p-text);
+  background: var(--p-panel);
+  border: 1px solid rgba(0, 0, 0, .04);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  min-width: 0;
+}
+
+#plan-studio * {
+  box-sizing: border-box;
+}
+
+#plan-studio button,
+#plan-studio textarea {
+  font: inherit;
+}
+
+#plan-studio button {
+  cursor: pointer;
+}
+
+#plan-studio button:focus-visible {
+  outline: 2px solid var(--p-green);
+  outline-offset: 3px;
+}
+
+#plan-studio .muted {
+  color: var(--p-sub);
+  font-size: 12px;
+}
+
+#plan-studio .layout {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+}
+
+#plan-studio .plan-nav {
+  padding: 24px 14px 24px;
+  border-right: 1px solid var(--p-line);
+}
+
+#plan-studio .navtitle {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--p-sub);
+  margin: 0 10px 14px;
+  font-weight: 700;
+}
+
+#plan-studio .plan {
+  width: 100%;
+  text-align: left;
+  padding: 13px 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  color: var(--p-text);
+  margin-bottom: 8px;
+}
+
+#plan-studio .plan[aria-pressed="true"] {
+  background: var(--p-soft);
+  color: var(--p-green);
+}
+
+#plan-studio .plan small {
+  display: block;
+  margin-top: 4px;
+  color: var(--p-sub);
+  font-weight: 450;
+}
+
+#plan-studio .aside-note {
+  margin: 22px 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--p-line);
+  font-size: 12px;
+  color: var(--p-sub);
+}
+
+#plan-studio .plan-body {
+  padding: 25px;
+  min-width: 0;
+}
+
+#plan-studio .eyebrow {
+  color: var(--p-green);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#plan-studio h2 {
+  font-size: 24px;
+  letter-spacing: -.8px;
+  margin: 5px 0 6px;
+}
+
+#plan-studio h3 {
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+
+#plan-studio p {
+  margin: 5px 0 14px;
+}
+
+#plan-studio .overview {
+  margin: 22px 0;
+  background: var(--p-bg);
+  border: 1px solid var(--p-line);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+#plan-studio .overview-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+#plan-studio .overview-top h3 {
+  margin: 0;
+}
+
+#plan-studio .tag {
+  font-size: 11px;
+  background: var(--p-soft);
+  color: var(--p-green);
+  padding: 4px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+#plan-studio .rules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  border-top: 1px solid var(--p-line);
+  padding-top: 14px;
+  margin-top: 14px;
+}
+
+#plan-studio .rules strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+#plan-studio .rules div {
+  font-size: 13px;
+}
+
+#plan-studio .tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--p-line);
+  margin-bottom: 20px;
+}
+
+#plan-studio .tab {
+  border: 0;
+  background: transparent;
+  color: var(--p-sub);
+  padding: 10px 0;
+  border-bottom: 2px solid transparent;
+}
+
+#plan-studio .tab[aria-pressed="true"] {
+  color: var(--p-green);
+  border-bottom-color: var(--p-green);
+}
+
+#plan-studio .content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 235px;
+  gap: 18px;
+}
+
+#plan-studio .evidence {
+  border: 1px solid var(--p-line);
+  border-radius: 10px;
+  background: var(--p-bg);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+#plan-studio .evidence h4 {
+  font-size: 14px;
+  margin: 10px 0 6px;
+}
+
+#plan-studio .evidence p {
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+#plan-studio .label {
+  font-size: 11px;
+  color: var(--p-sub);
+}
+
+#plan-studio .warning {
+  color: var(--p-warn);
+  background: #fbf6ec;
+}
+
+#plan-studio .ai {
+  background: var(--p-bg);
+  border: 1px solid var(--p-line);
+  border-radius: 12px;
+  padding: 17px;
+  align-self: start;
+}
+
+#plan-studio .ai h3 {
+  margin-top: 8px;
+}
+
+#plan-studio .ai p {
+  font-size: 13px;
+}
+
+#plan-studio .ai-note {
+  background: var(--p-panel);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin: 14px 0;
+}
+
+#plan-studio .primary {
+  background: var(--p-green);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 13px;
+  width: 100%;
+  font-weight: 650;
+}
+
+#plan-studio .secondary {
+  background: var(--p-panel);
+  color: var(--p-text);
+  border: 1px solid var(--p-line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-top: 9px;
+  width: 100%;
+}
+
+#plan-studio .ps-note {
+  margin-top: 12px;
+}
+
+#plan-studio .stock {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: var(--p-text);
+  padding: 13px 0;
+  border-bottom: 1px solid var(--p-line);
+}
+
+#plan-studio .stock span {
+  display: block;
+  font-size: 12px;
+  color: var(--p-sub);
+  margin-top: 4px;
+}
+
+#plan-studio .stock-detail {
+  background: var(--p-soft);
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+#plan-studio .step {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--p-line);
+}
+
+#plan-studio .step p {
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+#plan-studio .dialog {
+  margin-top: 18px;
+  background: var(--p-bg);
+  border: 1px solid var(--p-line);
+  padding: 18px;
+  border-radius: 12px;
+}
+
+#plan-studio .dialog .primary {
+  margin-top: 8px;
+}
+
+#plan-studio textarea {
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+  background: var(--p-bg);
+  color: var(--p-text);
+  border: 1px solid var(--p-line);
+  border-radius: 8px;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+#plan-studio .footer {
+  margin-top: 22px;
+  font-size: 11px;
+  color: var(--p-sub);
+}
+
+#plan-studio [hidden] {
+  display: none !important;
+}
+
+#plan-studio .sector-bar {
+  padding: 18px 24px;
+  background: var(--p-panel);
+  border-bottom: 1px solid var(--p-line);
+}
+
+#plan-studio .sector-caption {
+  font-size: 12px;
+  color: var(--p-sub);
+  margin-bottom: 10px;
+}
+
+#plan-studio .sector-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#plan-studio .sector-options button {
+  background: var(--p-panel);
+  border: 1px solid var(--p-line);
+  border-radius: 10px;
+  padding: 13px;
+  text-align: left;
+  color: var(--p-text);
+  font-weight: 600;
+}
+
+#plan-studio .sector-options button[aria-pressed="true"] {
+  background: var(--p-soft);
+  border-color: var(--p-green);
+  color: var(--p-green);
+}
+
+#plan-studio .sector-options small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--p-sub);
+}
+
+#plan-studio .memo-panel {
+  background: var(--p-bg);
+  border: 1px solid var(--p-line);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 0 0 22px;
+}
+
+#plan-studio .memo-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#plan-studio .memo-heading h3 {
+  margin: 0;
+}
+
+#plan-studio .memo-panel textarea {
+  min-height: 105px;
+  margin: 12px 0 8px;
+}
+
+#plan-studio .memo-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#plan-studio .memo-bottom .primary {
+  width: auto;
+  min-width: 100px;
+}
+
+#plan-studio .memo-hint {
+  font-size: 12px;
+  color: var(--p-sub);
+  margin-top: 8px;
+}
+
+#plan-studio .memo-panel:focus-within {
+  border-color: var(--p-green);
+}
+
+@media (max-width: 850px) {
+  #plan-studio .content {
+    grid-template-columns: 1fr;
+  }
+
+  #plan-studio .ai {
+    width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  #plan-studio .layout {
+    grid-template-columns: 1fr;
+  }
+
+  #plan-studio .plan-nav {
+    border-right: 0;
+    border-bottom: 1px solid var(--p-line);
+    padding: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #plan-studio .navtitle,
+  #plan-studio .aside-note {
+    display: none;
+  }
+
+  #plan-studio .plan {
+    margin: 0;
+    flex: 1 1 130px;
+  }
+
+  #plan-studio .plan-body {
+    padding: 18px;
+  }
+
+  #plan-studio .rules {
+    grid-template-columns: 1fr;
+  }
+
+  #plan-studio h2 {
+    font-size: 21px;
+  }
+
+  #plan-studio .sector-bar {
+    padding: 15px;
+  }
+
+  #plan-studio .sector-options {
+    grid-template-columns: 1fr;
+  }
+
+  #plan-studio .sector-options button {
+    padding: 10px;
+  }
+
+  #plan-studio .sector-options small {
+    display: inline;
+    margin-left: 10px;
+  }
+}

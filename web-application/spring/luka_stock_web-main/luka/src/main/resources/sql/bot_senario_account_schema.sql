@@ -1,0 +1,13 @@
+-- Virtual accounts for scenario bots.
+-- BOT_ID links each account to exactly one row in BOT_SENARIO.
+
+CREATE TABLE IF NOT EXISTS BOT_SENARIO_ACCOUNT (
+    ACCOUNT_ID              NUMBER AUTOINCREMENT START 1 INCREMENT 1,
+    BOT_ID                  NUMBER NOT NULL UNIQUE,
+    TRADE_START_DATE        DATE,
+    TRADE_END_DATE          DATE,
+    TRADE_DAYS              NUMBER,
+    VIRTUAL_TOTAL_BALANCE   NUMBER(18, 2),
+    VIRTUAL_START_AMOUNT    NUMBER(18, 2),
+    CREATED_AT              TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP()
+);

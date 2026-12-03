@@ -1,0 +1,41 @@
+# Maven build
+target/
+
+# IDE
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Secrets
+application-secret.properties
+*.secret.properties
+*.properties
+.env
+.env.*
+*.p8
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+kis_devlp.yaml
+KIS????????_prod
+KIS????????
+
+# Locally installed TradingView Advanced Charts
+/luka/src/main/webapp/resources/js/charting_library/
+
+# OS
+.DS_Store
+Thumbs.db
+*.ps1
+*.cmd
+
