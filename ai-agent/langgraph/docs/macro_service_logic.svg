@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1900" viewBox="0 0 1600 1900" role="img" aria-labelledby="title desc">
-  <title id="title">macro_service.py 로직 흐름도</title>
-  <desc id="desc">실행 모드, LangGraph 운영 파이프라인, 정량 판단 구조를 시각화한 다이어그램</desc>
+  <title id="title">Macro service workflow</title>
+  <desc id="desc">Execution modes, the LangGraph production pipeline, and quantitative analysis.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#07111f"/>
@@ -17,7 +17,7 @@
       <path d="M0,0 L12,6 L0,12 Z" fill="#93a4bd"/>
     </marker>
     <style>
-      text { font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #eef5ff; }
+      svg { font-family: "Pretendard", "Segoe UI", Arial, sans-serif; fill: #eef5ff; }
       .subtitle { fill: #9fb0c8; font-size: 23px; }
       .section { font-size: 23px; font-weight: 700; letter-spacing: .5px; fill: #7dd3fc; }
       .node-title { font-size: 22px; font-weight: 700; text-anchor: middle; }
@@ -34,115 +34,118 @@
   <circle cx="1390" cy="120" r="250" fill="#2563eb" opacity=".07"/>
   <circle cx="170" cy="1740" r="280" fill="#14b8a6" opacity=".05"/>
 
-  <text x="800" y="72" font-size="42" font-weight="800" text-anchor="middle" fill="url(#titleGrad)">macro_service.py 로직 흐름도</text>
-  <text x="800" y="112" class="subtitle" text-anchor="middle">실행 모드 → 데이터 수집 → 정량 판단 → 리포트 생성 및 저장</text>
+  <text x="800" y="72" font-size="42" font-weight="800" text-anchor="middle" fill="url(#titleGrad)">macro_service.py workflow</text>
+  <text x="800" y="112" class="subtitle" text-anchor="middle">Execution mode → data collection → quantitative analysis → report generation and storage</text>
 
   <!-- Section 1 -->
-  <text x="90" y="178" class="section">1. 실행 모드 선택</text>
+  <text x="90" y="178" class="section">1. Choose an execution mode</text>
   <line x1="90" y1="194" x2="1510" y2="194" stroke="#293a55" stroke-width="2"/>
 
   <rect class="box" x="625" y="225" width="350" height="92" fill="#17243b" stroke="#60a5fa"/>
-  <text x="800" y="264" class="node-title">macro_service.py 실행</text>
-  <text x="800" y="293" class="node-sub">sys.argv로 실행 옵션 확인</text>
+  <text x="800" y="264" class="node-title">Run macro_service.py</text>
+  <text x="800" y="293" class="node-sub">Read the CLI option from sys.argv</text>
 
   <path class="edge" d="M800 317 V360"/>
   <path d="M800 358 L960 438 L800 518 L640 438 Z" fill="#243354" stroke="#a78bfa" stroke-width="2" filter="url(#shadow)"/>
-  <text x="800" y="431" class="node-title">실행 옵션?</text>
-  <text x="800" y="460" class="node-sub">--dry / --data / 기본</text>
+  <text x="800" y="431" class="node-title">Execution option?</text>
+  <text x="800" y="460" class="node-sub">--dry / --data / default</text>
 
   <path class="edge" d="M640 438 H330 V545"/>
   <path class="edge" d="M800 518 V545"/>
   <path class="edge" d="M960 438 H1270 V545"/>
   <text x="435" y="423" class="label">--dry</text>
-  <text x="800" y="538" class="label">--data</text>
-  <text x="1165" y="423" class="label">옵션 없음</text>
+  <text x="847" y="538" class="label">--data</text>
+  <text x="1165" y="423" class="label">No option</text>
 
   <rect class="box" x="145" y="545" width="370" height="118" fill="#15302d" stroke="#34d399"/>
-  <text x="330" y="583" class="node-title">샘플 정량 분석</text>
+  <text x="330" y="583" class="node-title">Sample quantitative analysis</text>
   <text x="330" y="613" class="node-sub">SAMPLE_MARKET + SAMPLE_FRED</text>
-  <text x="330" y="641" class="small">네트워크 · LLM · DB 사용 안 함</text>
+  <text x="330" y="641" class="small">Offline · quantitative output only</text>
 
   <rect class="box" x="615" y="545" width="370" height="118" fill="#20304a" stroke="#38bdf8"/>
-  <text x="800" y="583" class="node-title">실시간 정량 분석</text>
-  <text x="800" y="613" class="node-sub">시장 + FRED 데이터 직접 수집</text>
-  <text x="800" y="641" class="small">LLM · DB 사용 안 함</text>
+  <text x="800" y="583" class="node-title">Live quantitative analysis</text>
+  <text x="800" y="613" class="node-sub">Fetch market and FRED data</text>
+  <text x="800" y="641" class="small">Quantitative output only</text>
 
   <rect class="box" x="1085" y="545" width="370" height="118" fill="#30264a" stroke="#a78bfa"/>
-  <text x="1270" y="583" class="node-title">운영 파이프라인</text>
+  <text x="1270" y="583" class="node-title">Production pipeline</text>
   <text x="1270" y="613" class="node-sub">execute_macro_logic()</text>
-  <text x="1270" y="641" class="small">LangGraph · LLM · DB 사용</text>
+  <text x="1270" y="641" class="small">LangGraph · LLM · database</text>
 
   <!-- Section 2 -->
-  <text x="90" y="735" class="section">2. LangGraph 운영 파이프라인</text>
+  <text x="90" y="735" class="section">2. LangGraph production pipeline</text>
   <line x1="90" y1="751" x2="1510" y2="751" stroke="#293a55" stroke-width="2"/>
 
   <path class="edge" d="M1270 663 V790 H800 V825"/>
   <rect class="box" x="625" y="825" width="350" height="82" fill="#17243b" stroke="#60a5fa"/>
   <text x="800" y="861" class="node-title">graph.invoke()</text>
-  <text x="800" y="888" class="node-sub">as_of 기준 시각 전달</text>
+  <text x="800" y="888" class="node-sub">Pass the as_of timestamp</text>
 
   <path class="edge" d="M800 907 V940 H455 V977"/>
   <path class="edge" d="M800 907 V940 H1145 V977"/>
-  <text x="800" y="937" class="small">같은 superstep에서 병렬 실행</text>
+  <text x="970" y="929" class="small">Run in parallel in the same superstep</text>
 
   <rect class="box" x="270" y="977" width="370" height="105" fill="#183249" stroke="#38bdf8"/>
-  <text x="455" y="1018" class="node-title">시장 지표 수집</text>
+  <text x="455" y="1018" class="node-title">Collect market indicators</text>
   <text x="455" y="1048" class="node-sub">fetch_market_bundle()</text>
-  <text x="455" y="1072" class="small">금리 · 달러 · 유가 · VIX 등</text>
+  <text x="455" y="1072" class="small">Interest rates · dollar · oil · VIX</text>
 
   <rect class="box" x="960" y="977" width="370" height="105" fill="#183249" stroke="#38bdf8"/>
-  <text x="1145" y="1018" class="node-title">FRED 지표 수집</text>
+  <text x="1145" y="1018" class="node-title">Collect FRED indicators</text>
   <text x="1145" y="1048" class="node-sub">fetch_macro_bundle()</text>
-  <text x="1145" y="1072" class="small">물가 · 고용 · 정책금리 등</text>
+  <text x="1145" y="1072" class="small">Inflation · employment · policy rates</text>
 
   <path class="edge" d="M455 1082 V1115 H800 V1150"/>
   <path class="edge" d="M1145 1082 V1115 H800 V1150"/>
   <rect class="box" x="595" y="1150" width="410" height="105" fill="#17332f" stroke="#34d399"/>
-  <text x="800" y="1190" class="node-title">5대 축 신호 계산</text>
-  <text x="800" y="1220" class="node-sub">금리 · 물가 · 달러 · 유가 · 고용</text>
+  <text x="800" y="1190" class="node-title">Compute five macro signals</text>
+  <text x="800" y="1220" class="node-sub">Interest rates · inflation · dollar · oil · employment</text>
   <text x="800" y="1245" class="small">compute_signals() → signals + missing</text>
 
   <path class="edge" d="M800 1255 V1290"/>
   <path d="M800 1290 L970 1365 L800 1440 L630 1365 Z" fill="#3a2b35" stroke="#fb7185" stroke-width="2" filter="url(#shadow)"/>
-  <text x="800" y="1358" class="node-title">결측 축 ≥ 3?</text>
+  <text x="800" y="1358" class="node-title">Missing axes ≥ 3?</text>
   <text x="800" y="1387" class="node-sub">MAX_MISSING_AXES = 3</text>
 
   <path class="edge" d="M630 1365 H360 V1468"/>
-  <text x="493" y="1348" class="label">예</text>
+  <text x="493" y="1348" class="label">Yes</text>
   <rect class="box" x="170" y="1468" width="380" height="102" fill="#3b232d" stroke="#fb7185"/>
-  <text x="360" y="1508" class="node-title">리포트 생성 중단</text>
-  <text x="360" y="1538" class="node-sub">report=None, missing 반환</text>
+  <text x="360" y="1508" class="node-title">Stop report generation</text>
+  <text x="360" y="1538" class="node-sub">Return report=None and missing</text>
 
   <path class="edge" d="M970 1365 H1195 V1468"/>
-  <text x="1080" y="1348" class="label">아니요</text>
+  <text x="1080" y="1348" class="label">No</text>
   <rect class="box" x="1005" y="1468" width="380" height="102" fill="#2f2949" stroke="#a78bfa"/>
-  <text x="1195" y="1508" class="node-title">경제 레짐 판정</text>
-  <text x="1195" y="1538" class="node-sub">성장 × 물가 4분면</text>
+  <text x="1195" y="1508" class="node-title">Classify the economic regime</text>
+  <text x="1195" y="1538" class="node-sub">Growth × inflation quadrants</text>
 
-  <path class="edge" d="M1195 1570 V1600 H910"/>
+  <path class="edge" d="M1195 1570 V1583 H910 V1600"/>
   <rect class="box" x="720" y="1600" width="380" height="92" fill="#332e1f" stroke="#fbbf24"/>
-  <text x="910" y="1638" class="node-title">섹터 점수 산출</text>
-  <text x="910" y="1668" class="node-sub">민감도 + 레짐 선호도 → 0~30점</text>
+  <text x="910" y="1638" class="node-title">Score market sectors</text>
+  <text x="910" y="1668" class="node-sub">Sensitivity + regime tilt → 0–30 points</text>
 
   <path class="edge" d="M1100 1646 H1160"/>
   <rect class="box" x="1160" y="1600" width="350" height="92" fill="#253047" stroke="#60a5fa"/>
-  <text x="1335" y="1638" class="node-title">LLM 리포트 작성</text>
-  <text x="1335" y="1668" class="node-sub">정량 결과를 자연어로 설명</text>
+  <text x="1335" y="1638" class="node-title">Write the LLM report</text>
+  <text x="1335" y="1668" class="node-sub">Explain the quantitative results</text>
 
   <path class="edge" d="M1335 1692 V1733"/>
   <rect class="box" x="1160" y="1733" width="350" height="92" fill="#15302d" stroke="#34d399"/>
-  <text x="1335" y="1771" class="node-title">DB 저장</text>
+  <text x="1335" y="1771" class="node-title">Save to the database</text>
   <text x="1335" y="1801" class="node-sub">MARKET_REPORTS → report_id</text>
 
   <!-- Quant path connector -->
-  <path class="edge-dash" d="M330 663 V1175 H595"/>
-  <path class="edge-dash" d="M800 663 V1150"/>
+  <path class="edge-dash" d="M330 663 V692 H55 V1175 H595"/>
+  <path class="edge-dash" d="M800 663 V692 H500 V790 H595 V920 H675 V1150"/>
   <text x="447" y="1148" class="small">describe_quant_output()</text>
 
   <!-- Legend / footer -->
   <rect x="90" y="1733" width="940" height="92" rx="16" fill="#101c30" stroke="#2b405e" stroke-width="2"/>
-  <text x="120" y="1768" font-size="18" font-weight="700" fill="#7dd3fc">레짐 4분면</text>
-  <text x="120" y="1802" font-size="17" fill="#c8d5e6">골디락스: 성장↑ 물가↓　 리플레이션: 성장↑ 물가↑　 스태그플레이션: 성장↓ 물가↑　 둔화·디스인플레: 성장↓ 물가↓</text>
+  <text x="120" y="1759" font-size="18" font-weight="700" fill="#7dd3fc">Regime quadrants</text>
+  <text x="120" y="1785" font-size="17" fill="#c8d5e6">Goldilocks (growth ↑, inflation ↓)</text>
+  <text x="510" y="1785" font-size="17" fill="#c8d5e6">Reflation (growth ↑, inflation ↑)</text>
+  <text x="120" y="1808" font-size="17" fill="#c8d5e6">Stagflation (growth ↓, inflation ↑)</text>
+  <text x="510" y="1808" font-size="17" fill="#c8d5e6">Slowdown / disinflation (growth ↓, inflation ↓)</text>
 
   <text x="90" y="1870" font-size="15" fill="#72839d">Source: src/langgraph_stock/app/services/macro_service.py · app/graphs/macro_agent.py</text>
 </svg>

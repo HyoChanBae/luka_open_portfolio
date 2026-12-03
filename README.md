@@ -15,11 +15,11 @@ The diagram shows the full system design. An end-to-end batch run requires Snowf
 
 ## Components
 
-| Module | Role | Documentation or code |
+| Module | Role | Documentation |
 | --- | --- | --- |
 | FastAPI · Celery | Accept batch requests and queue jobs | [API service](API%20Services/fastapi/README.md) |
 | LangGraph | Generate buy signals and run market analysis workflows | [AI agent](ai-agent/langgraph/README.md) |
-| Airflow | Schedule batch jobs and orchestrate dbt runs | [Airflow DAGs](orchestration-etl/airflow/dags/) |
+| Airflow | Schedule batch jobs and orchestrate dbt runs | [Airflow](orchestration-etl/airflow/README.md) |
 | dbt · Snowflake | Clean daily price data and model returns and volatility | [dbt project](orchestration-etl/dbt/dbt-portfolio/portfolio/README.md) |
 | Spring MVC · JSP | Display portfolios, bot performance, investment scenarios, and market information | [Web application](web-application/spring/luka_stock_web-main/README.md) |
 
