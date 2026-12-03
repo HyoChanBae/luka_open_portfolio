@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Local development files
+.venv
+uv.lock
+
+# Local credentials and token caches
+.env
+.env.*
+!.env.example
+rsa*
+*.p8
+*.pem
+*.key
+kis_devlp.yaml
+KIS[0-9]*
