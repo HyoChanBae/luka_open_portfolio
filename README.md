@@ -23,6 +23,8 @@ The diagram shows the full system design. An end-to-end batch run requires Snowf
 | dbt · Snowflake | Clean daily price data and model returns and volatility | [dbt project](orchestration-etl/dbt/dbt-portfolio/portfolio/README.md) |
 | Spring MVC · JSP | Display portfolios, bot performance, investment scenarios, and market information | [Web application](web-application/spring/luka_stock_web-main/README.md) |
 
-## Getting Started
+## Public Release Scope
 
-Build the web application WAR with JDK 17 and Maven. The web application README lists the Snowflake environment variables and local startup steps. The dbt project README documents the daily price source columns and key, the Snowflake profile, and the commands to build the models.
+This portfolio repository contains selected components of Luka Trading Platform, including batch workflows, dbt models, and web application code. Additional components, deployment configuration, and operational data are kept private.
+
+Some modules also support a live service. For security reasons, the public release includes only portions of their source code.
