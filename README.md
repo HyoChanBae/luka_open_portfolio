@@ -29,7 +29,9 @@ This portfolio repository contains selected components of Luka Trading Platform,
 
 Some modules also support a live service. For security reasons, the public release includes only portions of their source code.
 
-## Roadmap
+## Roadmap (TO-BE)
+
+These capabilities are planned additions to Luka Trading Platform.
 
 - **Apache Kafka** — Add event streaming to the data pipeline.
 - **Apache Spark** — Add distributed processing for larger datasets.
