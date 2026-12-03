@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_stock_prices_daily
+    description: Normalized daily stock prices at the ticker and trading-date grain.
+    columns:
+      - name: ticker
+        description: Uppercase ticker with surrounding whitespace removed.
+        tests:
+          - not_null
+      - name: trade_date
+        description: Trading date for the daily price bar.
+        tests:
+          - not_null
+      - name: open_price
+        description: Opening price for the session.
+      - name: high_price
+        description: Highest traded price for the session.
+      - name: low_price
+        description: Lowest traded price for the session.
+      - name: close_price
+        description: Closing price for the session.
+      - name: volume
+        description: Number of shares traded during the session.

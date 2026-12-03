@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: int_stock_daily_returns
+    description: Close-to-close returns at the ticker and trading-date grain.
+    columns:
+      - name: return_1d
+        description: Decimal return over one observed trading session.
+      - name: return_5d
+        description: Decimal return over five observed trading sessions.
+      - name: return_20d
+        description: Decimal return over twenty observed trading sessions.

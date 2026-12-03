@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: fct_stock_daily_performance
+    description: Daily prices, trading volume, returns and trailing performance metrics by ticker.
+    columns:
+      - name: ticker
+        description: Normalized stock ticker.
+      - name: trade_date
+        description: Trading date on which the reported metrics end.
+      - name: sma_20d
+        description: Mean of the latest 20 closing prices. Null until 20 closes are available.
+      - name: volatility_20d
+        description: >
+          Unannualized sample standard deviation of the latest 20 one-session returns.
+          Null until 21 closing prices are available.

@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: luka_stock
+    description: Luka Stock market data in Snowflake.
+    database: "{{ env_var('LUKA_STOCK_SOURCE_DATABASE', target.database) }}"
+    schema: "{{ env_var('LUKA_STOCK_SOURCE_SCHEMA', target.schema) }}"
+    tables:
+      - name: stock_prices_daily
+        identifier: STOCK_PRICES_DAILY
+        description: Daily open, high, low, close and volume data for each ticker.
