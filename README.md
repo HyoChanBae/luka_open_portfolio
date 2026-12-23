@@ -1,6 +1,16 @@
 # Luka Trading Platform
 
-Luka Trading Platform brings together batch stock analysis, daily price modeling, and an investment dashboard. The Spring web application provides access to investment accounts, holdings, bot trading history and performance, and market reports.
+Luka is a personal data engineering project I built to automate stock market analysis, generate AI-assisted investment reports, and monitor the performance of trading bots.
+
+The platform covers the entire data lifecycle, from collecting raw financial data and transforming it into structured datasets to delivering actionable insights through an investment dashboard.
+
+## Key Features
+
+- **Automated Data Pipelines** – Collect and process daily stock market data using Apache Airflow.
+- **Data Warehousing & Modelling** – Transform raw financial data into analytical datasets using dbt and Snowflake.
+- **AI-Powered Market Analysis** – Generate market reports and stock recommendations using LangGraph and LLMs.
+- **Trading Performance Analytics** – Track trading history, returns, and win rates across individual trading bots.
+- **Investment Dashboard** – Monitor investment accounts, portfolio holdings, and trading performance through a Spring Boot web application.
 
 ## Architecture
 
